@@ -6,6 +6,7 @@ const themeToggleBtn = document.getElementById("themeToggle");
 const sections = document.querySelectorAll("main section[id]");
 const THEME_KEY = "manan-theme";
 
+// Smooth scroll + close mobile nav on link click
 navLinks.forEach(link => {
   link.addEventListener("click", e => {
     e.preventDefault();
@@ -18,6 +19,7 @@ navLinks.forEach(link => {
   });
 });
 
+// Highlight active nav link based on scroll position
 function setActiveLink() {
   const scrollPos = window.scrollY || window.pageYOffset;
   let currentId = null;
@@ -38,6 +40,7 @@ function setActiveLink() {
   });
 }
 
+// Show/hide back-to-top button
 function toggleBackToTop() {
   if (window.scrollY > 300) {
     backToTopBtn.classList.add("show");
@@ -53,21 +56,26 @@ backToTopBtn.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// Toggle mobile nav
 navToggle.addEventListener("click", () => {
   navRight.classList.toggle("open");
 });
 
+// Apply saved theme on load — default to light if nothing saved
 const savedTheme = localStorage.getItem(THEME_KEY);
-if (savedTheme === "light") {
-  document.body.classList.add("light-theme");
-  themeToggleBtn.setAttribute("aria-pressed", "true");
-  themeToggleBtn.textContent = "☀";
-} else if (savedTheme === "dark") {
+
+if (savedTheme === "dark") {
   document.body.classList.remove("light-theme");
   themeToggleBtn.setAttribute("aria-pressed", "false");
   themeToggleBtn.textContent = "☾";
+} else {
+  // Default: light theme (covers both "light" saved and no saved preference)
+  document.body.classList.add("light-theme");
+  themeToggleBtn.setAttribute("aria-pressed", "true");
+  themeToggleBtn.textContent = "☀";
 }
 
+// Toggle theme on button click
 themeToggleBtn.addEventListener("click", () => {
   const isLight = !document.body.classList.contains("light-theme");
   document.body.classList.toggle("light-theme", isLight);
