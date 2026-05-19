@@ -42,6 +42,8 @@ body.light-theme {
   background: linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
 }
 
+/* ─── Header & Nav ─── */
+
 .site-header {
   border-bottom: 1px solid rgba(148, 163, 184, 0.25);
   background: rgba(255, 255, 255, 0.94);
@@ -102,12 +104,18 @@ body:not(.light-theme) .site-header {
   color: var(--text-muted);
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
-  transition: 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nav-right a:hover,
 .nav-right a.active-link {
   color: #fff;
+  background: var(--accent-blue-soft);
+}
+
+body:not(.light-theme) .nav-right a:hover,
+body:not(.light-theme) .nav-right a.active-link {
+  color: #0f172a;
   background: var(--accent-blue-soft);
 }
 
@@ -129,7 +137,14 @@ body:not(.light-theme) .site-header {
   border-radius: 999px;
   font-size: 1rem;
   cursor: pointer;
+  transition: background 0.2s ease;
 }
+
+.theme-toggle:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+/* ─── Main Layout ─── */
 
 main {
   max-width: 1120px;
@@ -151,6 +166,8 @@ section h3 {
   margin-bottom: 1rem;
   color: var(--accent-blue-soft);
 }
+
+/* ─── Hero ─── */
 
 #hero {
   padding-top: 2.2rem;
@@ -253,6 +270,8 @@ section h3 {
   text-decoration: underline;
 }
 
+/* ─── Hero Photo Card ─── */
+
 .hero-photo-card {
   background: var(--bg-elevated);
   border-radius: 18px;
@@ -304,6 +323,8 @@ section h3 {
   color: var(--accent-highlight);
 }
 
+/* ─── Cards ─── */
+
 .card-list {
   display: grid;
   gap: 0.9rem;
@@ -317,8 +338,14 @@ section h3 {
   box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
 }
 
+/* FIX: card-header lays degree title and pill on the same row */
 .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 0.35rem;
+  flex-wrap: wrap;
 }
 
 .card-header h4,
@@ -342,8 +369,20 @@ section h3 {
   border: 1px solid rgba(148, 163, 184, 0.45);
   font-size: 0.78rem;
   color: var(--text-muted);
-  margin-top: 0.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
+
+.card p,
+#about p,
+#contact p,
+.timeline li,
+#leadership li,
+#certifications li {
+  color: var(--text-main);
+}
+
+/* ─── Skills ─── */
 
 .skills-grid {
   display: grid;
@@ -357,6 +396,8 @@ section h3 {
   padding: 0.9rem 1rem;
   border: 1px solid var(--border-subtle);
 }
+
+/* ─── Timeline ─── */
 
 .timeline {
   position: relative;
@@ -381,24 +422,21 @@ section h3 {
   top: 0.35rem;
 }
 
+/* FIX: add breathing room between meta line and bullet points */
 .timeline ul,
 #leadership ul,
 #certifications ul {
   padding-left: 1.1rem;
+  margin-top: 0.4rem;
 }
 
-.timeline li,
-#leadership li,
-#certifications li,
-#about p,
-#contact p,
-.card p {
-  color: var(--text-main);
-}
+/* ─── Projects ─── */
 
 .projects-grid {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
 }
+
+/* ─── Certifications ─── */
 
 .two-column-list {
   column-count: 2;
@@ -410,12 +448,25 @@ section h3 {
   margin-bottom: 0.25rem;
 }
 
+/* ─── Contact ─── */
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 0.7rem 1.4rem;
   margin-top: 0.6rem;
 }
+
+/* FIX: space between stacked contact lines */
+.contact-grid p {
+  margin-bottom: 0.75rem;
+}
+
+.contact-grid p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Back to Top ─── */
 
 #backToTop {
   display: none;
@@ -430,11 +481,18 @@ section h3 {
   color: #fff;
   font-size: 0.85rem;
   cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
 #backToTop.show {
   display: inline-block;
 }
+
+#backToTop:hover {
+  opacity: 0.85;
+}
+
+/* ─── Responsive ─── */
 
 @media (max-width: 900px) {
   .hero-grid {
