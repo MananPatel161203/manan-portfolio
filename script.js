@@ -16,6 +16,7 @@ navLinks.forEach(link => {
     const top = target.getBoundingClientRect().top + window.scrollY - 70;
     window.scrollTo({ top, behavior: "smooth" });
     navRight.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
   });
 });
 
@@ -58,7 +59,8 @@ backToTopBtn.addEventListener("click", () => {
 
 // Toggle mobile nav
 navToggle.addEventListener("click", () => {
-  navRight.classList.toggle("open");
+  const open = navRight.classList.toggle("open");
+  navToggle.setAttribute("aria-expanded", String(open));
 });
 
 // Apply saved theme on load — default to light if nothing saved
