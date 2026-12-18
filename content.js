@@ -14,7 +14,7 @@
 const content = {
   name: "Manan Patel",
   role: "Computer Science Graduate Student",
-  location: "Arlington, TX",
+  location: "Dallas, TX",
   timezone: "America/Chicago",
   email: "mspatel031003@gmail.com",
   phone: "",
@@ -62,13 +62,13 @@ const content = {
       { label: "Software development", icon: "monitor", color: "cream", href: "experience.html", detail: "Development, debugging & testing" },
       { label: "Databases", icon: "database", color: "salmon", href: "projects.html", detail: "SQL, modeling & analytics" },
       { label: "Data & cloud", icon: "cloud", color: "blue", href: "skills.html", detail: "Data engineering & cloud tools" },
-      { label: "Systems & automation", icon: "connector", color: "sea", href: "skills.html", detail: "Workflows & connected applications" },
+      { label: "Systems & automation", icon: "connector", color: "sea", href: "projects.html#flowsync", detail: "FlowSync: APIs, queues & workflows" },
     ],
   },
 
   about: {
     eyebrow: "Who am I?",
-    text: "I'm an M.S. Computer Science student at UT Arlington with a foundation in Python, Java, SQL, relational database design, debugging and workflow automation. I've built data-driven applications, normalized database systems and computer vision projects. I enjoy solving technical problems through software development, data engineering and practical automation. I'm interested in entry-level opportunities where I can build reliable applications and keep learning.",
+    text: "I'm an M.S. Computer Science student at UT Arlington with software development internship experience and a foundation in Python, Java and SQL. My latest project, FlowSync, simulates business integrations with REST APIs, asynchronous processing, retry handling and an interactive monitoring dashboard. I also build relational databases and data-driven applications. I'm interested in software engineering, integration, data engineering and analytics opportunities where I can solve practical problems.",
   },
 
   experienceSection: {
@@ -107,14 +107,18 @@ const content = {
   // Card colours cycle cream → salmon → blue → sea. Add  color: "blue"  to force one.
   // Add  href: "https://…"  to show an "Open project" link; leave it out to hide the link.
   projects: [
-    { title: "Topgolf-Style Management Database", tech: ["SQL", "Oracle", "Data Modeling"],
+    { id: "flowsync", title: "FlowSync — Event-Driven Integration Monitoring Platform", tech: ["Python", "FastAPI", "SQLite", "JavaScript", "Pytest"],
+      color: "cream", linkLabel: "View GitHub",
+      description: "REST APIs for simulated order, payment and inventory events, with a persistent queue and bulk ingestion of up to 100 events per request. Includes deduplication, exponential-backoff retries, failed-event replay, API-key protection, a five-page dashboard with analytics and CSV export, plus 26 backend tests and GitHub Actions CI.",
+      href: "https://github.com/MananPatel161203/flowsync" },
+    { title: "Topgolf-Style Management Database", color: "salmon", tech: ["SQL", "Oracle", "Data Modeling"],
       description: "Relational database for bookings, bays, memberships, payments and analytics. Normalized EER schema with keys, constraints and indexes; 1,000+ records loaded; joins, CTEs and window functions for revenue, utilization and customer reporting." },
-    { title: "Real-Time Posture Detection", tech: ["Python", "OpenCV", "MediaPipe"],
+    { title: "Real-Time Posture Detection", color: "blue", tech: ["Python", "OpenCV", "MediaPipe"],
       description: "Computer-vision app that tracks body landmarks in live video, computes joint angles and spinal alignment, and gives immediate ergonomic feedback.",
       href: "https://github.com/MananPatel161203/Posture-detection" },
-    { title: "E-Challan Automation with GPS", tech: ["Arduino Uno", "Raspberry Pi", "HTML", "CSS"],
+    { title: "E-Challan Automation with GPS", color: "sea", tech: ["Arduino Uno", "Raspberry Pi", "HTML", "CSS"],
       description: "GPS-enabled traffic monitoring that detects speed violations and triggers automated SMS challan notifications through a hardware-to-web workflow." },
-    { title: "AKM Car Rental Website", tech: ["HTML", "CSS", "PHP"],
+    { title: "AKM Car Rental Website", color: "cream", tech: ["HTML", "CSS", "PHP"],
       description: "Full-stack car-rental platform with vehicle browsing, booking workflows and online-payment support." },
   ],
 
@@ -128,16 +132,17 @@ const content = {
     items: [
       { question: "What does Manan work with?", show: "skills" },
       { question: "Where did he study?", show: "education" },
-      { question: "Any certifications?", show: "certifications" },
+      { question: "What certifications and training has he completed or started?", show: "certifications" },
     ],
   },
 
   skills: {
-    "Programming": ["Python", "Java", "SQL", "R", "HTML", "CSS", "JavaScript"],
-    "Databases": ["Relational Design", "ER/EER Modeling", "Normalization", "Primary/Foreign Keys", "Constraints", "Indexing", "SQL Queries"],
-    "Software Engineering": ["Debugging", "Testing", "Requirements Analysis", "Technical Documentation", "Secure Coding", "Performance Optimization"],
-    "Tools & Platforms": ["Oracle SQL Developer", "Git", "GitHub", "VS Code", "Tableau", "Power BI", "Hadoop", "Spark", "GCP", "Boomi AtomSphere (coursework)"],
-    "Systems & Automation": ["System Integration", "Workflow Automation", "Connectors", "Data Mapping", "Data Transformation", "Data Validation", "Error Handling", "Integration Testing", "Monitoring"],
+    "Programming": ["Python", "Java", "SQL", "R", "HTML", "CSS", "JavaScript", "PHP"],
+    "Backend Development": ["FastAPI", "REST APIs", "JSON", ".NET", "Asynchronous Processing", "API-Key Authentication"],
+    "Databases": ["SQLite", "Oracle SQL", "Relational Design", "ER/EER Modeling", "Normalization", "Primary/Foreign Keys", "Constraints", "Indexing", "SQL Queries"],
+    "Software Engineering": ["Debugging", "Testing", "Pytest", "GitHub Actions", "Requirements Analysis", "Technical Documentation", "Secure Coding", "Performance Optimization"],
+    "Tools & Platforms": ["Oracle SQL Developer", "Git", "GitHub", "VS Code", "Docker (configuration)", "Tableau", "Power BI", "Hadoop", "Spark", "GCP", "Boomi AtomSphere (coursework)"],
+    "Systems & Automation": ["System Integration", "Workflow Automation", "Connectors", "Data Mapping", "Data Transformation", "Data Validation", "Error Handling", "Integration Testing", "Monitoring", "Deduplication", "Retry Handling", "CSV Export"],
   },
 
   training: {
@@ -164,6 +169,6 @@ const content = {
   contact: {
     eyebrow: "Contact",
     heading: "Have a role or a project in mind?",
-    text: "Interested in entry-level software development, data engineering and systems engineering opportunities.",
+    text: "Interested in entry-level software development, integration engineering, data engineering and analytics opportunities.",
   },
 };

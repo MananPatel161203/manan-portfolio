@@ -127,7 +127,7 @@
   // Hero — personal portfolio edition
   set("#hero", `
     <div class="wrap">
-      <div class="edition-bar"><span><span class="sq"></span> PERSONAL PORTFOLIO / 2026</span><span class="edition-coordinates">ARLINGTON, TEXAS · USA</span><a href="contact.html">SAY HELLO ↗</a></div>
+      <div class="edition-bar"><span><span class="sq"></span> PERSONAL PORTFOLIO / 2026</span><span class="edition-coordinates">${esc(c.location.toUpperCase())} · USA</span><a href="contact.html">SAY HELLO ↗</a></div>
       <div class="hero-layout hero-edition"><div class="hero-copy">
         <p class="eyebrow hero-kicker">Hello, I’m</p>
         ${display("h1", "hero-title", c.hero.line1, c.hero.line2, "hero__title")}
@@ -205,13 +205,13 @@
     </div>
     <div class="rail project-collection" tabindex="0" role="region" aria-label="Projects, scroll sideways">
       ${c.projects.map((p, i) => `
-        <article class="card card--${esc(p.color || colors[i % colors.length])}${p.href ? " press" : ""}">
+        <article${p.id ? " id=\""+esc(p.id)+"\"" : ""} class="card card--${esc(p.color || colors[i % colors.length])}${p.href ? " press" : ""}">
           <p class="meta card__kicker">Project ${pad(i + 1)}</p>
           <h3 class="card__title">${esc(p.title)}</h3>
           <p class="card__desc">${mark(p.description)}</p>
           <p class="meta card__label">${esc(c.ui.builtWith)}</p>
           <ul class="card__tech">${p.tech.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          ${p.href ? `<a class="card__link" href="${esc(safeUrl(p.href))}"${ext(p.href)} data-cursor="Open">${esc(c.ui.openProject)} <span aria-hidden="true">→</span></a>` : ""}
+          ${p.href ? `<a class="card__link" href="${esc(safeUrl(p.href))}"${ext(p.href)} data-cursor="Open">${esc(p.linkLabel || c.ui.openProject)} <span aria-hidden="true">→</span></a>` : ""}
           <span class="card__num" aria-hidden="true">${pad(i + 1)}</span>
         </article>`).join("")}
     </div>`);
@@ -253,7 +253,7 @@
     intro.innerHTML = `<div class="wrap intro-grid"><div><p class="eyebrow">A little about me</p><h2 class="display">Beyond the <span class="display__b">code.</span></h2><a class="text-link" href="about.html">More about me ↗</a></div><div><p class="reveal-text">${esc(c.about.text)}</p></div></div>`;
     const oldIntro = $("#home-intro"); if (oldIntro) oldIntro.replaceWith(intro); else $("#explore").before(intro);
     const featured = document.createElement("section"); featured.className="home-work"; featured.id="home-work";
-    featured.innerHTML=`<div class="wrap"><div class="work-head"><div><p class="eyebrow">02 / Selected work</p><h2 class="display">From idea <span class="display__b">to execution.</span></h2></div><a class="text-link" href="projects.html">All projects ↗</a></div><div class="work-list">${c.projects.map((p,i)=>`<a href="projects.html" class="work-row"><span class="work-num">${pad(i+1)}</span><strong>${esc(p.title)}</strong><span class="work-tech">${p.tech.map(esc).join(" / ")}</span><span class="work-arrow" aria-hidden="true">↗</span></a>`).join("")}</div></div>`;
+    featured.innerHTML=`<div class="wrap"><div class="work-head"><div><p class="eyebrow">02 / Selected work</p><h2 class="display">From idea <span class="display__b">to execution.</span></h2></div><a class="text-link" href="projects.html">All projects ↗</a></div><div class="work-list">${c.projects.map((p,i)=>`<a href="projects.html${p.id ? "#" + esc(p.id) : ""}" class="work-row"><span class="work-num">${pad(i+1)}</span><strong>${esc(p.title)}</strong><span class="work-tech">${p.tech.map(esc).join(" / ")}</span><span class="work-arrow" aria-hidden="true">↗</span></a>`).join("")}</div></div>`;
     const oldWork = $("#home-work"); if (oldWork) oldWork.replaceWith(featured); else $("#explore").before(featured);
   }
   set("#explore", `<div class="wrap"><div class="sec-head"><div><p class="eyebrow">Portfolio index</p><h2 class="display">Explore the portfolio</h2></div></div><div class="explore-grid">${c.nav.filter(n => n.href !== "index.html").map((n,i) => `<a class="explore-card" href="${esc(n.href)}"><span class="meta">0${i+1}</span><strong>${esc(n.label)}</strong><span aria-hidden="true">→</span></a>`).join("")}</div></div>`);
@@ -300,6 +300,10 @@
       </div>
       <p class="footer__copy">© ${new Date().getFullYear()} ${esc(c.name)}</p>
     </div>`);
+
+  if (page === "projects" && location.hash === "#flowsync") {
+    requestAnimationFrame(() => $("#flowsync")?.scrollIntoView({ block: "start", inline: "start", behavior: "auto" }));
+  }
 
   // ---------- live clock ----------
   const clock = $("#clock");
